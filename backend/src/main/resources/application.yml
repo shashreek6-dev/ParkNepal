@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/parknepal
+    username: parknepal
+    password: parknepal
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate      # Flyway owns the schema; Hibernate only checks it
+  flyway:
+    enabled: true
+
+server:
+  port: 8080
+
+parknepal:
+  admin-key: ${ADMIN_KEY:dev-admin-key}      # CHANGE for anything beyond local dev
+  availability:
+    live-seconds: 90        # heartbeat newer than this  -> LIVE
+    stale-minutes: 20       # older than this            -> UNKNOWN (in between -> STALE)
+  trust:
+    half-life-days: 30          # community report weight halves every 30 days
+    osm-prior-weight: 1.0       # the OpenStreetMap fee tag counts as one standing vote
+    osm-half-life-days: 100000  # effectively never decays
+    verified-confidence: 0.7    # winning label needs >= 70% of the weight ...
+    verified-min-weight: 2.0    # ... and at least this much total weight to be VERIFIED

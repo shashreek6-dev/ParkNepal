@@ -1,0 +1,7 @@
+backend/target/
+mobile/node_modules/
+mobile/.expo/
+.idea/
+.vscode/
+*.log
+.env
